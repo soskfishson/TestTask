@@ -1,5 +1,6 @@
 package com.pingine.fleetpulse.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pingine.fleetpulse.messaging.TelemetryConsumer;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
@@ -32,7 +33,7 @@ public class RabbitConfig {
     }
 
     @Bean
-    public MessageConverter jsonMessageConverter() {
-        return new Jackson2JsonMessageConverter();
+    public MessageConverter jsonMessageConverter(ObjectMapper objectMapper) {
+        return new Jackson2JsonMessageConverter(objectMapper);
     }
 }

@@ -113,3 +113,5 @@ Java 11 · Spring Boot 2.7 · Maven · PostgreSQL · MongoDB · RabbitMQ · Redi
 
 
 Удачи!
+
+---

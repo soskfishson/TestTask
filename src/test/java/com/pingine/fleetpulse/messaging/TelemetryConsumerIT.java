@@ -28,6 +28,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -84,6 +85,16 @@ class TelemetryConsumerIT {
         rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE, RabbitConfig.ROUTING_KEY, event);
 
         Awaitility.await().atMost(Duration.ofSeconds(10))
-                .untilAsserted(() -> assertThat(telemetryRepository.count()).isEqualTo(1L));
+                .untilAsserted(() -> {
+                    assertThat(telemetryRepository.count()).isEqualTo(1L);
+                    assertThat(telemetryRepository.findAll()).singleElement().satisfies(point -> {
+                        assertThat(point.getVehicleId()).isEqualTo("v1");
+                        assertThat(point.getTs()).isEqualTo(LocalDateTime.parse("2026-04-27T08:00:00"));
+                        assertThat(point.getLat()).isEqualTo(52.52);
+                        assertThat(point.getLon()).isEqualTo(13.40);
+                        assertThat(point.getSpeed()).isZero();
+                        assertThat(point.isIgnition()).isTrue();
+                    });
+                });
     }
 }
