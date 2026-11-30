@@ -39,7 +39,8 @@ services:
       RABBITMQ_DEFAULT_USER: pingine
       RABBITMQ_DEFAULT_PASS: password
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      # Drop root privileges before diagnostics can create the Erlang cookie.
+      test: ["CMD", "docker-entrypoint.sh", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
